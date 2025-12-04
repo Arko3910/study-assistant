@@ -1,0 +1,191 @@
+Modern students often study without knowing which concepts they are weak in, and teachers do not have time to create personalized study plans for every learner.
+
+This project solves that by:
+
+Analyzing a student’s performance data (accuracy, difficulty, time taken).
+
+Computing topic-wise weakness scores.
+
+Identifying the strongest weak area.
+
+Generating a clear, structured 5-day study plan using Gemini Pro.
+
+Displaying everything through an interactive Streamlit dashboard.
+
+✨ Features
+✔ Student Weakness Detection
+
+Calculates accuracy per topic
+
+Uses difficulty weighting
+
+Uses time penalty factor
+
+Normalizes weakness scores
+
+Automatically selects the “primary weak topic”
+
+✔ Personalized AI Study Plan (Gemini Pro)
+
+Creates a structured 5-day plan
+
+Bullet-point formatting for clarity
+
+Includes daily goals, tasks, practice, metrics
+
+Includes Day-5 mini test & evaluation
+
+✔ Streamlit Web App
+
+Upload CSV student data
+
+Input student ID
+
+View topic analysis
+
+View auto-generated study plan
+
+Visual breakdown with detailed topic performance
+
+✔ Synthetic Data Generator Included
+
+If real data is not available, the project can generate realistic student logs.
+
+📂 Project Structure
+project/
+│
+├── app.py                      # Main Streamlit application
+├── data_generator.py           # Creates synthetic student attempt data
+├── student_data.csv            # Sample dataset
+├── study_assistant.ipynb       # Notebook for analysis & development
+├── report.md                   # Project summary and explanation
+├── requirements.txt            # Dependencies
+└── README.md                   # Documentation (this file)
+
+📊 How Weakness Is Calculated
+
+Weakness score formula used:
+
+weakness_score = (1 - accuracy) * difficulty_weight * time_penalty
+
+
+Where:
+
+accuracy = % of correct attempts
+
+difficulty_weight = Easy(1), Medium(2), Hard(3)
+
+time_penalty = avg_time / global_median_time
+
+Topics are ranked from highest weakness → lowest weakness.
+
+🧪 Dataset Format
+
+Example student_data.csv structure:
+
+student_id	topic	difficulty	correct	time_taken
+S01	Algebra	Medium	0	35
+S01	Geometry	Easy	1	18
+S02	Algebra	Hard	0	48
+⚙️ Installation & Setup
+1. Clone the repo
+git clone <your-repo-url>
+cd project
+
+2. Install dependencies
+pip install -r requirements.txt
+
+3. Set Gemini API Key
+
+Mac/Linux:
+
+export GOOGLE_API_KEY="your_api_key_here"
+
+
+Windows:
+
+setx GOOGLE_API_KEY "your_api_key_here"
+
+▶️ Running the App
+
+Start the Streamlit interface:
+
+streamlit run app.py
+
+
+App will open at:
+
+http://localhost:8501
+
+📝 Usage Workflow
+
+Upload student_data.csv
+
+Enter your Gemini API key
+
+Enter a student ID (e.g., S01)
+
+View:
+
+Detailed topic-wise analysis
+
+Weakness ranking
+
+Performance breakdown
+
+Receive AI-generated tailored study plan
+
+🧠 How Gemini Generates the Study Plan
+
+The model is prompted with a structured template enforcing:
+
+5-day outline
+
+Goals, tasks, practice drills
+
+Metrics for improvement
+
+Mini test on day 5
+
+Bullet-point formatting
+
+No paragraphs
+
+The plan is optimized for clarity, and teacher-ready.
+
+📘 Example Output
+Primary Weak Topic: Algebra
+Generated Study Plan (Snippet)
+Day 1:
+- Goal: Strengthen fundamentals
+- Tasks: Review core formulas and watch 2 concept videos
+- Practice: 10 easy problems
+- Metric: Minimum 80 percent accuracy
+
+Day 5:
+- Goal: Validate improvement
+- Tasks: Full-length Algebra mini test
+- Benchmark: Score 70 percent or higher
+
+🔮 Future Improvements
+
+Add charts (accuracy vs time)
+
+Add multi-student analysis dashboard
+
+Add spaced repetition scheduling
+
+Add teacher export tools (PDF report generator)
+
+Add question difficulty prediction model
+
+Add similarity-based resource recommendations (embeddings)
+
+📄 License
+
+This project is open for educational and portfolio use. Commercial deployments should implement student-data privacy compliance.
+
+👤 Author
+
+Created by Arko — AI & Automation Developer
+Focus: EdTech, AI Systems, Automation Engineering
